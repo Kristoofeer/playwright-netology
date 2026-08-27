@@ -22,7 +22,6 @@ test("Успешная авторизация", async ({ page }) => {
 
   await page.waitForTimeout(3000);
 
-  // Проверяем, что форма отправлена (страница не пустая)
   const pageText = await page.locator("body").textContent();
   expect(pageText).toContain("Вход в личный кабинет");
 });
@@ -48,7 +47,6 @@ test("Неуспешная авторизация", async ({ page }) => {
 
   await page.waitForTimeout(3000);
 
-  // Проверяем, что форма всё ещё на месте
   const pageText = await page.locator("body").textContent();
   expect(pageText).toContain("Вход в личный кабинет");
 });
